@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>photoset-reader — an image viewer for manga and large image sets</title>
+  <meta name="description" content="photoset-reader: an image viewer focused on fast browsing of manga or very large image sets. GPU scaling, webtoon mode, fast slideshow, progress files. Linux and Windows.">
+  <link rel="icon" href="/assets/products/photoset-reader/icon.png">
+  <link rel="stylesheet" href="/assets/products/products.css">
+  <style>
+    :root { --accent: #e08a3c; --accent-ink: #100a04; --accent-soft: rgba(224, 138, 60, 0.14); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/en/photoset-reader/">
+      <img src="/assets/products/photoset-reader/icon.png" alt="">
+      photoset-reader
+    </a>
+    <nav class="nav">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#install">Install</a>
+      <a class="gh" href="https://github.com/zhangmq/photoset-reader" target="_blank" rel="noopener">GitHub</a>
+      <a class="lang" href="/photoset-reader/">中文</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div>
+      <h1>photoset-reader</h1>
+      <p class="lead">
+        An image viewer focused on fast browsing of <strong>manga</strong> and
+        <strong>very large image sets</strong>. GPU-accelerated scaling, falling back to
+        software rendering automatically when no usable GPU is available.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/zhangmq/photoset-reader/releases/latest">Download latest release</a>
+        <a class="btn btn-ghost" href="https://github.com/zhangmq/photoset-reader">Source code</a>
+        <a class="btn btn-ghost" href="https://github.com/zhangmq/photoset-reader/blob/main/README.en.md">Docs / README</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="/assets/products/photoset-reader/single.webp" alt="photoset-reader single page view">
+    </div>
+  </section>
+
+  <section id="features" class="banded">
+    <div class="wrap">
+      <h2>Core features</h2>
+      <p class="section-lead">Two independent use cases: reading a whole volume from start to finish, or rapid playback of burst photos.</p>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Fast slideshow</h3>
+          <p>An interval short enough for burst photos; <code>Space</code> plays / pauses.</p>
+        </div>
+        <div class="card">
+          <h3>Progress saving</h3>
+          <p>Built-in favorites, or a <code>.prsave</code> progress file that you can double-click in your file manager to resume. A progress file is writable by one window at a time; others go read-only.</p>
+        </div>
+        <div class="card">
+          <h3>Very large images</h3>
+          <p>Decoded at screen size first and upgraded to the original once idle; tile rendering can be enabled in settings for very large images.</p>
+        </div>
+        <div class="card">
+          <h3>Webtoon mode</h3>
+          <p>Continuous vertical scrolling: every item is scaled to the column width and stacked with no gaps; wheel, drag and page keys scroll, and <code>Space</code> starts a constant-speed auto-scroll.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="wrap">
+      <h2>Also included</h2>
+      <ul class="more">
+        <li><strong>Scaling algorithms</strong>: Bilinear, Bicubic, Lanczos 2 and Lanczos 3 run as GPU shaders; Nearest and Smooth (Qt) use the Qt software path; with no usable GPU, Smooth (Qt) is forced</li>
+        <li><strong>Archives</strong>: ZIP/CBZ, RAR/CBR, 7Z/CB7, TAR/CBT, including encrypted solid RAR</li>
+        <li><strong>Formats</strong>: JPEG, PNG, GIF, WebP, TIFF, SVG, AVIF, JXL, QOI, PNM and more</li>
+        <li><strong>Timeline hover preview</strong>: hover the progress bar to see thumbnails of the neighbouring pages; click one to jump there (can be turned off in settings)</li>
+        <li><strong>Screen stays awake while playing</strong>: Wayland / X11 / Windows; the cursor and overlays hide when the mouse is still</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="screenshots" class="banded">
+    <div class="wrap">
+      <h2>Screenshots</h2>
+    </div>
+    <div class="wrap wide">
+      <div class="shots">
+        <figure>
+          <img src="/assets/products/photoset-reader/single.webp" alt="Single page view" loading="lazy">
+          <figcaption>Single page view</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/products/photoset-reader/timeline-preview.webp" alt="Timeline hover preview" loading="lazy">
+          <figcaption>Timeline hover preview</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/products/photoset-reader/image-settings-en.webp" alt="Image settings" loading="lazy">
+          <figcaption>Image settings</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/products/photoset-reader/webtoon.webp" alt="Webtoon mode" loading="lazy">
+          <figcaption>Webtoon mode: continuous vertical scrolling</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="credit">
+        Screenshots use public-domain artworks from the Art Institute of Chicago Open Access collection
+        (<a href="https://www.artic.edu/open-access/open-access-images" target="_blank" rel="noopener">CC0 1.0</a>);
+        artists, titles and object numbers are listed in the
+        <a href="https://github.com/zhangmq/photoset-reader/blob/main/assets/screenshots/CREDITS.md" target="_blank" rel="noopener">screenshot credits</a>.
+      </p>
+    </div>
+  </section>
+
+    <section id="install">
+    <div class="wrap">
+      <h2>Install</h2>
+      <p class="section-lead">Every <a href="https://github.com/zhangmq/photoset-reader/releases/latest">release</a> ships three prebuilt forms (Linux is the primary platform; Windows 10 1809+ is supported):</p>
+      <table>
+        <tr>
+          <th>Linux AppImage</th>
+          <td><code>photoset-reader-&lt;version&gt;-x86_64.AppImage</code> — <code>chmod +x</code> and run; needs FUSE (or use <code>--appimage-extract-and-run</code>)</td>
+        </tr>
+        <tr>
+          <th>Linux install tree</th>
+          <td><code>photoset-reader-&lt;version&gt;-linux-x86_64-install-tree.tar.gz</code> — extract and run <code>./install.sh</code>: installs to <code>~/.local</code> (no root), <code>--prefix /usr/local</code> for system-wide, <code>--uninstall</code> to remove; checks Qt 6 and third-party libraries and registers the desktop entry / MIME types</td>
+        </tr>
+        <tr>
+          <th>Windows portable</th>
+          <td><code>photoset-reader-&lt;version&gt;-windows-x64.zip</code> — unzip and run <code>photoset-reader.exe</code> (DLLs included)</td>
+        </tr>
+      </table>
+      <p class="section-lead" style="margin-top: 16px;">
+        The Windows package does not include the DirectX Shader Compiler (<code>dxcompiler.dll</code> / <code>dxil.dll</code>) needed by D3D12;
+        rendering defaults to D3D11, and an explicit D3D12 request falls back when the library is missing.
+      </p>
+      <h3 style="margin: 28px 0 10px; font-size: 17px;">Build from source</h3>
+      <pre><code>git clone https://github.com/zhangmq/photoset-reader.git
+cd photoset-reader
+./scripts/install.sh                      # installs into ~/.local (no root), sets up desktop integration
+./scripts/install.sh --prefix /usr/local  # system-wide (needs sudo)</code></pre>
+      <p class="section-lead">
+        The script checks dependencies → builds in Release → runs tests → <code>cmake --install</code> (binary / <code>.desktop</code> / icons / licenses),
+        and sets up desktop integration for user-prefix installs. Other options: <code>--deps-only</code>, <code>--install-deps</code>, <code>--no-tests</code>, <code>--no-desktop</code>, <code>-j N</code>.
+      </p>
+      <p class="section-lead" style="margin-top: 20px;">
+        Installation never changes your default “open with” associations: images, folders, archives and
+        <code>.prsave</code> files are left alone — the app only appears in the file manager's “Open With” list.
+      </p>
+      <p class="section-lead" style="margin-top: 8px;">
+        See the <a href="https://github.com/zhangmq/photoset-reader/blob/main/README.en.md#install">README: Install</a> for the steps and
+        command-line options; shortcuts are in <a href="https://github.com/zhangmq/photoset-reader/blob/main/README.en.md#shortcuts">README: Shortcuts</a>.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>photoset-reader · MIT · <a href="https://github.com/zhangmq/photoset-reader" target="_blank" rel="noopener">GitHub</a></span>
+    <span class="footer-links">
+      <a href="https://github.com/zhangmq/photoset-reader/wiki">Wiki</a>
+      <a href="https://github.com/zhangmq/photoset-reader/issues">Issues</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

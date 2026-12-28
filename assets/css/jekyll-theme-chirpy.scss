@@ -25,3 +25,64 @@
 #related-posts .card h4 {
   line-height: 1.45;
 }
+
+/* 右侧面板顶部的作品列表 */
+.works {
+  margin-bottom: 0;
+}
+
+.works .works-heading {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted-color);
+}
+
+.works .works-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.works .works-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.works .works-card:hover {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+.works .works-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--sidebar-bg);
+}
+
+.works .works-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.works .works-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.works .works-desc {
+  color: var(--text-muted-color);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}

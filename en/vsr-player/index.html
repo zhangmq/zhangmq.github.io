@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VSR Player — real-time video processing for Linux</title>
+  <meta name="description" content="VSR Player: a Linux desktop player that calls the NVIDIA Video Effects SDK directly — real-time super-resolution, denoising, frame interpolation and 10-bit HDR. Built on libmpv and Qt 6/QML.">
+  <link rel="icon" href="/assets/products/vsr-player/icon.svg">
+  <link rel="stylesheet" href="/assets/products/products.css">
+  <style>
+    :root { --accent: #9dda22; --accent-ink: #0b0e12; --accent-soft: rgba(157, 218, 34, 0.12); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/en/vsr-player/">
+      <img src="/assets/products/vsr-player/icon.svg" alt="">
+      VSR Player
+    </a>
+    <nav class="nav">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#install">Install</a>
+      <a class="gh" href="https://github.com/zhangmq/vsr-player" target="_blank" rel="noopener">GitHub</a>
+      <a class="lang" href="/vsr-player/">中文</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div>
+      <h1>VSR Player</h1>
+      <p class="lead">
+        A Linux desktop player that does real-time super-resolution, denoising, frame interpolation
+        and HDR during playback, built on the NVIDIA Video Effects SDK.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/zhangmq/vsr-player/releases/latest">Download latest release</a>
+        <a class="btn btn-ghost" href="https://github.com/zhangmq/vsr-player">Source code</a>
+        <a class="btn btn-ghost" href="https://github.com/zhangmq/vsr-player/wiki">Docs / Wiki</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="/assets/products/vsr-player/screenshot.jpg" alt="VSR Player main window">
+    </div>
+  </section>
+
+  <section id="features" class="banded">
+    <div class="wrap">
+      <h2>Core features</h2>
+      <div class="grid grid-core">
+        <div class="card">
+          <h3>Super-resolution and denoising</h3>
+          <p>Real-time 2× / 3× / 4× upscaling; denoising can also be enabled on its own with upscaling off.</p>
+        </div>
+        <div class="card">
+          <h3>Frame interpolation</h3>
+          <p>×2 / ×3 / ×4 rates, with quality presets switchable during playback.</p>
+        </div>
+        <div class="card">
+          <h3>Full 10-bit HDR</h3>
+          <p>10-bit processing end to end; HDR content switches to HDR10 output automatically on an HDR-capable display; optional SDR→HDR10 upscaling.</p>
+        </div>
+        <div class="card">
+          <h3>Dolby Vision</h3>
+          <p>Dolby Vision video plays correctly, and rotation and thumbnails stay correct.</p>
+        </div>
+        <div class="card">
+          <h3>3D playback for XR glasses</h3>
+          <p>Side-by-side or top-bottom 3D plays fullscreen in the glasses' 3D mode while the control window stays on the desktop.</p>
+        </div>
+        <div class="card">
+          <h3>Blu-ray discs</h3>
+          <p>A .iso or BDMV folder is one playlist entry; HDMV and BD-J menus work with arrow keys, Enter/Esc and the mouse (BD-J menus need a Java runtime installed).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="wrap">
+      <h2>Also included</h2>
+      <ul class="more">
+        <li><strong>Network video</strong>: yt-dlp-resolved; resolution capped at the primary screen's shorter physical edge, preferring GPU-decodable codecs; “Automatic quality downgrade” can step down one tier after sustained low rendered fps or cache starvation</li>
+        <li><strong>Progress-bar thumbnails</strong>: hover the seek bar for the frame at that time, with timestamp and chapter name — local files, streams, Blu-ray and DVD</li>
+        <li><strong>Decoding and rendering</strong>: NVDEC decoding and Vulkan rendering</li>
+        <li><strong>Playback</strong>: playlists, track and delay control, loops, speed presets with 0.1× fine-tuning, screenshots</li>
+        <li><strong>Automation</strong>: JSON IPC over a Unix socket, plus a standalone mpv-vsr CLI</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section id="screenshots" class="banded">
+    <div class="wrap">
+      <h2>Screenshots</h2>
+      <p class="section-lead">Drag the slider to compare the original 720p frame with its 4× High super-resolution. The OSD in the top-left shows source/output resolution, HDR mode and the live cost of super-resolution and interpolation.</p>
+    </div>
+    <div class="wrap wide">
+      <div class="ba">
+        <img class="ba-after" src="/assets/products/vsr-player/compare-vsr.webp" alt="The same Yuzusoft OP frame at 4× High super-resolution" draggable="false" loading="lazy">
+        <div class="ba-before">
+          <img src="/assets/products/vsr-player/compare-orig.webp" alt="Original 720p frame from the Yuzusoft OP" draggable="false" loading="lazy">
+        </div>
+        <span class="ba-tag ba-left">Original 720p</span>
+        <span class="ba-tag ba-right">4× High super-resolution</span>
+        <span class="ba-hint" aria-hidden="true">Drag to compare</span>
+        <div class="ba-handle" role="slider" tabindex="0"
+             aria-label="Drag to compare the original frame with the upscaled frame" aria-valuemin="0" aria-valuemax="100"
+             aria-valuenow="50" aria-valuetext="50%">
+          <span class="ba-grip" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="credit">
+        Frame from Yuzusoft「サノバウィッチ」OP ムービー by yuzusoft公式チャンネル,
+        <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>,
+        via <a href="https://commons.wikimedia.org/wiki/File:Yuzusoft_%22Sabbat_of_The_Witch%22_OP_Movie.2015_(%E3%82%86%E3%81%9A%E3%82%BD%E3%83%95%E3%83%88%E3%80%8C%E3%82%B5%E3%83%8E%E3%83%90%E3%82%A6%E3%82%A3%E3%83%83%E3%83%81%E3%80%8DOP%E3%83%A0%E3%83%BC%E3%83%93%E3%83%BC).webm" target="_blank" rel="noopener">Wikimedia Commons</a>.
+        Extracted at 58.9s; left is the native 1280×720 frame, right is the 5120×2880 result of VSR 4× High; both re-encoded as WebP.
+      </p>
+    </div>
+  </section>
+
+    <section id="install">
+    <div class="wrap">
+      <h2>Install</h2>
+      <p class="section-lead">
+        Prebuilt packages are on <a href="https://github.com/zhangmq/vsr-player/releases/latest">GitHub Releases</a>, or you can build from source.
+        Both install a VSR Player launcher entry that can be set as the default video/audio handler.
+      </p>
+      <h3 style="margin: 28px 0 10px; font-size: 17px;">Option 1: Prebuilt package</h3>
+      <pre><code># Download vsr-player-&lt;version&gt;-linux-x86_64[-full].tar.xz from the release page
+tar -xJf vsr-player-&lt;version&gt;-linux-x86_64.tar.xz
+cd vsr-player-&lt;version&gt;      # full package: cd vsr-player-&lt;version&gt;-full
+./install.sh          # installs to ~/.local, no sudo needed</code></pre>
+      <p class="section-lead">
+        standard is a thin package (~7 MB): it ships the player, libmpv, libdisplay-info, two Wayland helper libraries and a dependency manifest;
+        FFmpeg, the optical-media stack, CUDA, libplacebo and Qt 6.12+ come from the system. The full package bundles those as well (~86 MB).
+        install.sh checks dependencies first; if any are missing it fails and prints the install command for your distro (it never installs them itself).
+        The VFX runtime cannot be redistributed under NVIDIA's license and is downloaded by install.sh from NVIDIA's index during the first install (<code>--no-vfx</code> skips it).
+      </p>
+      <h3 style="margin: 28px 0 10px; font-size: 17px;">Option 2: Build from source</h3>
+      <pre><code>git clone https://github.com/zhangmq/vsr-player && cd vsr-player
+# prepare third_party/ per docs/third-party-setup.md
+./scripts/build-from-source.sh      # build and install</code></pre>
+      <p class="section-lead">
+        Suited to rolling-release distros: the binary is built against your system libraries, and re-running after a system upgrade is enough.
+        Requires meson, ninja, Qt 6 (≥ 6.12) and FFmpeg 9.x development packages, CUDA Toolkit; see
+        <a href="https://github.com/zhangmq/vsr-player/blob/master/docs/third-party-setup.md">docs/third-party-setup.md</a> for <code>third_party/</code>.
+      </p>
+      <h3 style="margin: 28px 0 10px; font-size: 17px;">Requirements</h3>
+      <table>
+        <tr><th>GPU</th><td>RTX 20 series or newer (super-resolution needs RTX 20+; the default interpolation backend needs Ada / Blackwell)</td></tr>
+        <tr><th>Driver</th><td>570+</td></tr>
+        <tr><th>VFX SDK</th><td>1.3 (nvidia-vfx 0.2.0.0), fetched by install.sh from NVIDIA's index</td></tr>
+        <tr><th>Qt</th><td>6.12+; otherwise use the full tarball that bundles Qt</td></tr>
+      </table>
+      <p class="section-lead" style="margin-top: 20px;">
+        Packaging variants, manual builds and version compatibility are in the
+        <a href="https://github.com/zhangmq/vsr-player/wiki/Installation">Wiki: Installation</a>; usage and shortcuts in
+        <a href="https://github.com/zhangmq/vsr-player/wiki/Usage">Wiki: Usage</a>.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>VSR Player · GPLv2+ · <a href="https://github.com/zhangmq/vsr-player" target="_blank" rel="noopener">GitHub</a></span>
+    <span class="footer-links">
+      <a href="https://github.com/zhangmq/vsr-player/wiki">Wiki</a>
+      <a href="https://github.com/zhangmq/vsr-player/issues">Issues</a>
+    </span>
+  </div>
+</footer>
+
+<script src="/assets/products/compare.js" defer></script>
+</body>
+</html>

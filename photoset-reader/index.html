@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>photoset-reader — 漫画与超大图集的图片查看器</title>
+  <meta name="description" content="photoset-reader：专注于漫画与超大图集快速浏览的图片查看器。GPU 缩放、条漫模式、高速幻灯片、进度文件。支持 Linux 与 Windows。">
+  <link rel="icon" href="/assets/products/photoset-reader/icon.png">
+  <link rel="stylesheet" href="/assets/products/products.css">
+  <style>
+    :root { --accent: #e08a3c; --accent-ink: #100a04; --accent-soft: rgba(224, 138, 60, 0.14); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/photoset-reader/">
+      <img src="/assets/products/photoset-reader/icon.png" alt="">
+      photoset-reader
+    </a>
+    <nav class="nav">
+      <a href="#features">功能</a>
+      <a href="#screenshots">截图</a>
+      <a href="#install">安装</a>
+      <a class="gh" href="https://github.com/zhangmq/photoset-reader" target="_blank" rel="noopener">GitHub</a>
+      <a class="lang" href="/en/photoset-reader/">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div>
+      <h1>photoset-reader</h1>
+      <p class="lead">
+        专注于<strong>漫画</strong>与<strong>超大图集</strong>快速浏览的图片查看器。
+        GPU 加速缩放，没有可用 GPU 时自动退回软件渲染。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/zhangmq/photoset-reader/releases/latest">下载最新版本</a>
+        <a class="btn btn-ghost" href="https://github.com/zhangmq/photoset-reader">查看源码</a>
+        <a class="btn btn-ghost" href="https://github.com/zhangmq/photoset-reader/blob/main/README.md">文档 / README</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="/assets/products/photoset-reader/single.webp" alt="photoset-reader 单幅阅读界面">
+    </div>
+  </section>
+
+  <section id="features" class="banded">
+    <div class="wrap">
+      <h2>核心功能</h2>
+      <p class="section-lead">两个独立的用法：把一整本漫画从头翻到尾，或把连拍照片快速连播。</p>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>高速幻灯片</h3>
+          <p>间隔可调到很短，适合连拍照片的高速连播；<code>Space</code> 播放 / 暂停。</p>
+        </div>
+        <div class="card">
+          <h3>进度保存</h3>
+          <p>内置收藏夹，或存成 <code>.prsave</code> 进度文件，在文件管理器里双击即可恢复。同一份进度同时只允许一个窗口写，其余窗口只读。</p>
+        </div>
+        <div class="card">
+          <h3>超大图</h3>
+          <p>载入时先按屏幕尺寸解码，空闲后补成原图；可开启分块渲染来显示超大图。</p>
+        </div>
+        <div class="card">
+          <h3>条漫（Webtoon）模式</h3>
+          <p>纵向连续滚动：每条等比缩放到列宽、无间隙堆叠；滚轮、拖拽、翻页键都变成滚动，<code>Space</code> 匀速自动滚动。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="wrap">
+      <h2>其它</h2>
+      <ul class="more">
+        <li><strong>缩放算法</strong>：Bilinear、Bicubic、Lanczos 2、Lanczos 3 由 GPU 着色器实现；Nearest 与 Smooth (Qt) 走 Qt 软件路径；没有可用 GPU 时固定用 Smooth (Qt)</li>
+        <li><strong>压缩包</strong>：ZIP/CBZ、RAR/CBR、7Z/CB7、TAR/CBT，solid RAR（含加密）也能打开</li>
+        <li><strong>格式</strong>：JPEG、PNG、GIF、WebP、TIFF、SVG、AVIF、JXL、QOI、PNM 等</li>
+        <li><strong>时间轴悬停预览</strong>：鼠标停在进度条上显示邻近页面缩略图，点击直接跳转（可在设置里关）</li>
+        <li><strong>播放时防息屏</strong>：Wayland / X11 / Windows 都支持，停下即解除；鼠标静止后隐藏指针与浮层</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="screenshots" class="banded">
+    <div class="wrap">
+      <h2>截图</h2>
+    </div>
+    <div class="wrap wide">
+      <div class="shots">
+        <figure>
+          <img src="/assets/products/photoset-reader/single.webp" alt="单幅阅读" loading="lazy">
+          <figcaption>单幅阅读</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/products/photoset-reader/timeline-preview.webp" alt="时间轴悬停预览" loading="lazy">
+          <figcaption>时间轴悬停预览</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/products/photoset-reader/image-settings.webp" alt="图像设置" loading="lazy">
+          <figcaption>图像设置</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/products/photoset-reader/webtoon.webp" alt="条漫模式" loading="lazy">
+          <figcaption>条漫模式：纵向连续滚动</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="credit">
+        截图素材来自 Art Institute of Chicago Open Access 的公有领域作品（
+        <a href="https://www.artic.edu/open-access/open-access-images" target="_blank" rel="noopener">CC0 1.0</a>）；
+        艺术家、作品名与编号见
+        <a href="https://github.com/zhangmq/photoset-reader/blob/main/assets/screenshots/CREDITS.md" target="_blank" rel="noopener">截图署名清单</a>。
+      </p>
+    </div>
+  </section>
+
+    <section id="install">
+    <div class="wrap">
+      <h2>安装</h2>
+      <p class="section-lead">每个 <a href="https://github.com/zhangmq/photoset-reader/releases/latest">Release</a> 提供三种预编译形态（Linux 为主要平台，Windows 10 1809+ 支持中）：</p>
+      <table>
+        <tr>
+          <th>Linux AppImage</th>
+          <td><code>photoset-reader-&lt;版本&gt;-x86_64.AppImage</code> — <code>chmod +x</code> 后直接运行；需要 FUSE（没有就 <code>--appimage-extract-and-run</code>）</td>
+        </tr>
+        <tr>
+          <th>Linux 安装树</th>
+          <td><code>photoset-reader-&lt;版本&gt;-linux-x86_64-install-tree.tar.gz</code> — 解压后运行 <code>./install.sh</code>：默认装到 <code>~/.local</code>（不需要 root），<code>--prefix /usr/local</code> 装系统级，<code>--uninstall</code> 卸载；会检查 Qt 6 与第三方库并注册桌面入口 / MIME 类型</td>
+        </tr>
+        <tr>
+          <th>Windows 免安装</th>
+          <td><code>photoset-reader-&lt;版本&gt;-windows-x64.zip</code> — 解压后双击 <code>photoset-reader.exe</code>（DLL 已随包）</td>
+        </tr>
+      </table>
+      <p class="section-lead" style="margin-top: 16px;">
+        Windows 包不带 D3D12 需要的 DirectX Shader Compiler（<code>dxcompiler.dll</code> / <code>dxil.dll</code>）；默认 D3D11 渲染，
+        显式请求 D3D12 而缺库时会自动降级到 D3D11。
+      </p>
+      <h3 style="margin: 28px 0 10px; font-size: 17px;">从源码构建</h3>
+      <pre><code>git clone https://github.com/zhangmq/photoset-reader.git
+cd photoset-reader
+./scripts/install.sh                      # 默认装到 ~/.local（不需要 root），顺手装桌面集成
+./scripts/install.sh --prefix /usr/local  # 系统级（需要 sudo）</code></pre>
+      <p class="section-lead">
+        脚本会检查依赖 → Release 构建 → 跑测试 → <code>cmake --install</code>（可执行 / <code>.desktop</code> / 图标 / 许可），
+        装到用户目录时顺手做桌面集成。其它参数：<code>--deps-only</code>、<code>--install-deps</code>、<code>--no-tests</code>、<code>--no-desktop</code>、<code>-j N</code>。
+      </p>
+      <p class="section-lead" style="margin-top: 20px;">
+        安装不会修改默认打开方式：图片、文件夹、压缩包、<code>.prsave</code> 都不设默认，只出现在文件管理器的「打开方式」列表里。
+      </p>
+      <p class="section-lead" style="margin-top: 8px;">
+        安装步骤与命令行参数见 <a href="https://github.com/zhangmq/photoset-reader/blob/main/README.md#%E5%AE%89%E8%A3%85">README：安装</a>；
+        快捷键见 <a href="https://github.com/zhangmq/photoset-reader/blob/main/README.md#%E5%BF%AB%E6%8D%B7%E9%94%AE">README：快捷键</a>。
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>photoset-reader · MIT · <a href="https://github.com/zhangmq/photoset-reader" target="_blank" rel="noopener">GitHub</a></span>
+    <span class="footer-links">
+      <a href="https://github.com/zhangmq/photoset-reader/wiki">Wiki</a>
+      <a href="https://github.com/zhangmq/photoset-reader/issues">Issues</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

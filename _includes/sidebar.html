@@ -53,6 +53,26 @@
           <!-- .nav-item -->
         {% endif %}
       {% endfor %}
+      <!-- product pages (standalone, not Chirpy-styled) -->
+      {% if include.lang == site.lang %}
+        {% assign vsr_url = '/vsr-player/' %}
+        {% assign psr_url = '/photoset-reader/' %}
+      {% else %}
+        {% assign vsr_url = '/en/vsr-player/' %}
+        {% assign psr_url = '/en/photoset-reader/' %}
+      {% endif %}
+      <li class="nav-item">
+        <a href="{{ vsr_url | relative_url }}" class="nav-link">
+          <i class="fa-fw fas fa-film"></i>
+          <span>VSR PLAYER</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{{ psr_url | relative_url }}" class="nav-link">
+          <i class="fa-fw fas fa-images"></i>
+          <span>PHOTOSET-READER</span>
+        </a>
+      </li>
     </ul>
   </nav>
 

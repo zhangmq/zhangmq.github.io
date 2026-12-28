@@ -1,0 +1,38 @@
+{% comment %}
+  右侧面板顶部（#panel-wrapper .access）的作品列表。
+  由 _layouts/default.html 引入；文案语言取自 `lang` 变量。
+{% endcomment %}
+
+{% assign works_heading = '作品' %}
+{% assign works_vsr_url = '/vsr-player/' %}
+{% assign works_psr_url = '/photoset-reader/' %}
+{% assign works_vsr_desc = 'Linux 桌面播放器：实时超分、降噪、插帧与 10-bit HDR' %}
+{% assign works_psr_desc = '漫画与超大图集的图片查看器：条漫、高速幻灯片、进度保存' %}
+
+{% if lang == 'en' %}
+  {% assign works_heading = 'Projects' %}
+  {% assign works_vsr_url = '/en/vsr-player/' %}
+  {% assign works_psr_url = '/en/photoset-reader/' %}
+  {% assign works_vsr_desc = 'Linux desktop player: real-time super-resolution, denoising, frame interpolation and HDR' %}
+  {% assign works_psr_desc = 'Image viewer for manga and large image sets: webtoon mode, fast slideshow, progress saving' %}
+{% endif %}
+
+<section id="panel-works" class="works" aria-labelledby="panel-works-heading">
+  <h2 id="panel-works-heading" class="works-heading panel-heading">{{ works_heading }}</h2>
+  <div class="works-grid">
+    <a class="works-card" href="{{ works_vsr_url | relative_url }}">
+      <img class="works-icon" src="{{ '/assets/products/vsr-player/icon.svg' | relative_url }}" alt="" width="34" height="34">
+      <span class="works-text">
+        <span class="works-name">VSR Player</span>
+        <span class="works-desc">{{ works_vsr_desc }}</span>
+      </span>
+    </a>
+    <a class="works-card" href="{{ works_psr_url | relative_url }}">
+      <img class="works-icon" src="{{ '/assets/products/photoset-reader/icon.png' | relative_url }}" alt="" width="34" height="34">
+      <span class="works-text">
+        <span class="works-name">photoset-reader</span>
+        <span class="works-desc">{{ works_psr_desc }}</span>
+      </span>
+    </a>
+  </div>
+</section>
